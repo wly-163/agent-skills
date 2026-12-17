@@ -1,0 +1,251 @@
+﻿{
+  "version": 1,
+  "personalFiles": {
+    "roots": [
+      "%USERPROFILE%\\Desktop",
+      "%USERPROFILE%\\Documents",
+      "%USERPROFILE%\\Downloads",
+      "%USERPROFILE%\\Pictures",
+      "%USERPROFILE%\\Music",
+      "%USERPROFILE%\\Videos"
+    ],
+    "ignoreNames": ["desktop.ini", "thumbs.db", ".ds_store"],
+    "sensitiveKeywords": ["简历", "resume", "证件", "身份证", "护照", "passport", "签证", "合同", "薪资", "工资", "个税", "报销", "体检", "离职", "offer", "花名册", "户口"],
+    "sensitiveExtensions": [".env"],
+    "sensitiveMaxDepth": 2
+  },
+  "secrets": {
+    "fixedPaths": [
+      { "name": "SSH 密钥与配置", "path": "%USERPROFILE%\\.ssh", "note": "含私钥、known_hosts 等" },
+      { "name": "AWS 凭证", "path": "%USERPROFILE%\\.aws", "note": "含访问密钥等" },
+      { "name": "Azure 凭证", "path": "%USERPROFILE%\\.azure", "note": "含登录令牌/配置" },
+      { "name": "GnuPG 密钥", "path": "%USERPROFILE%\\.gnupg", "note": "含私钥环" },
+      { "name": "Kubernetes 配置", "path": "%USERPROFILE%\\.kube", "note": "含集群访问凭据" },
+      { "name": "Docker 登录凭据", "path": "%USERPROFILE%\\.docker\\config.json", "note": "含镜像仓库登录凭证" },
+      { "name": "npm 配置", "path": "%USERPROFILE%\\.npmrc", "note": "可能含 registry token" },
+      { "name": "Git 配置", "path": "%USERPROFILE%\\.gitconfig", "note": "含邮箱/用户名/签名等" },
+      { "name": "Git 凭据", "path": "%USERPROFILE%\\.git-credentials", "note": "含 git 明文密码/token" },
+      { "name": "netrc 凭据", "path": "%USERPROFILE%\\.netrc", "note": "含登录凭据" },
+      { "name": "PyPI 凭据", "path": "%USERPROFILE%\\.pypirc", "note": "含上传 token" },
+      { "name": "gcloud 凭证", "path": "%APPDATA%\\gcloud", "note": "含 Google Cloud 登录态" },
+      { "name": "GitHub CLI 凭据", "path": "%APPDATA%\\GitHub CLI\\hosts.yml", "note": "含 GitHub token" }
+    ],
+    "advisoryPaths": [
+      { "name": "Claude Code 配置与登录态", "path": "%USERPROFILE%\\.claude", "reason": "本工具运行依赖该目录（技能所在），仅提示在软件内退出登录/移除账号" },
+      { "name": "DSH 配置与登录态", "path": "%USERPROFILE%\\.dsh", "reason": "本工具运行依赖该目录（技能所在），仅提示在软件内退出登录/移除账号" }
+    ],
+    "keyExtensions": [".pem", ".key", ".env", ".p12", ".pfx", ".ppk", ".keystore", ".jks"],
+    "keyNamePatterns": ["id_rsa*", "id_ed25519*", "id_ecdsa*", "id_dsa*", "*.env", "*.env.*", ".env", ".env.*", ".npmrc", ".netrc", ".git-credentials", ".pypirc"],
+    "keySearchRoots": [
+      "%USERPROFILE%\\Desktop",
+      "%USERPROFILE%\\Documents",
+      "%USERPROFILE%\\Downloads"
+    ],
+    "keySearchMaxDepth": 3
+  },
+  "browser": {
+    "items": [
+      {
+        "name": "Google Chrome",
+        "paths": [
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default",
+          "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Profile *"
+        ],
+        "files": ["History", "Login Data", "Cookies", "Web Data", "Bookmarks", "Network\\Cookies"],
+        "steps": [
+          "打开 Chrome → 右上角头像 → 退出登录（如已登录 Google 账号）",
+          "设置 → 隐私和安全 → 删除浏览数据 → 时间范围选“时间不限”，勾选 Cookie、浏览记录、缓存的图片和文件 → 删除",
+          "设置 → 自动填充 → 密码管理工具 → 删除所有已保存密码",
+          "设置 → 重置设置 → 将设置还原为原始默认设置",
+          "如需彻底清空：关闭浏览器后手动删除该用户的 User Data 整个文件夹（脚本不代删）"
+        ]
+      },
+      {
+        "name": "Microsoft Edge",
+        "paths": [
+          "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default",
+          "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Profile *"
+        ],
+        "files": ["History", "Login Data", "Cookies", "Web Data", "Bookmarks", "Network\\Cookies"],
+        "steps": [
+          "打开 Edge → 设置 → 个人资料 → 退出登录（删除个人资料）",
+          "设置 → 隐私、搜索和服务 → 清除浏览数据 → 时间范围选“所有时间”，勾选 Cookie、浏览历史、密码、自动填充 → 立即清除",
+          "设置 → 个人资料 → 密码 → 保存的密码 → 删除全部",
+          "设置 → 重置设置 → 将设置还原为原始默认设置"
+        ]
+      },
+      {
+        "name": "Firefox",
+        "paths": ["%APPDATA%\\Mozilla\\Firefox\\Profiles\\*"],
+        "files": ["places.sqlite", "logins.json", "cookies.sqlite", "key4.db"],
+        "steps": [
+          "打开 Firefox → 菜单 → 设置 → 隐私与安全 → 清除数据（勾选 Cookie、历史记录、缓存）→ 清除",
+          "设置 → 隐私与安全 → 已保存的登录信息 → 全部移除",
+          "菜单 → 账号 → 退出登录（如已登录 Firefox 账号）"
+        ]
+      }
+    ]
+  },
+  "apps": {
+    "items": [
+      {
+        "name": "微信",
+        "paths": [
+          "%USERPROFILE%\\Documents\\WeChat Files",
+          "%USERPROFILE%\\Documents\\xwechat_files",
+          "%APPDATA%\\Tencent\\WeChat",
+          "%APPDATA%\\Tencent\\xwechat"
+        ],
+        "steps": [
+          "微信 → 设置 → 账号与存储 → 退出当前账号",
+          "删除聊天记录：在聊天列表逐项清空，或设置 → 通用 → 聊天记录迁移与备份中清理",
+          "设置 → 文件管理 → 打开文件目录，确认无需要保留的文件后手动删除 WeChat Files / xwechat_files 目录",
+          "如开启了聊天记录备份/同步，取消备份或删除本机备份"
+        ]
+      },
+      {
+        "name": "QQ",
+        "paths": [
+          "%USERPROFILE%\\Documents\\Tencent Files",
+          "%APPDATA%\\Tencent\\QQ",
+          "%LOCALAPPDATA%\\Tencent\\QQ"
+        ],
+        "steps": [
+          "QQ → 设置 → 账号 → 退出登录",
+          "打开消息管理器清空聊天记录，删除个人表情、收藏与文件",
+          "退出后确认无需要保留的文件，手动删除 Tencent Files 目录"
+        ]
+      },
+      {
+        "name": "企业微信",
+        "paths": [
+          "%USERPROFILE%\\Documents\\WXWork",
+          "%APPDATA%\\Tencent\\WXWork",
+          "%LOCALAPPDATA%\\Tencent\\WXWork"
+        ],
+        "steps": [
+          "企业微信 → 设置 → 账号 → 退出登录",
+          "设置 → 文件管理 → 打开文件目录，确认后手动删除 WXWork 文件夹",
+          "清空聊天记录，退出前确认无个人文件遗留"
+        ]
+      },
+      {
+        "name": "钉钉",
+        "paths": [
+          "%USERPROFILE%\\Documents\\DingTalk",
+          "%APPDATA%\\DingTalk",
+          "%LOCALAPPDATA%\\DingTalk"
+        ],
+        "steps": [
+          "钉钉 → 设置 → 退出登录",
+          "设置 → 通用 → 聊天记录清理（清空本机聊天记录与缓存）",
+          "手动删除本机 DingTalk 数据目录（确认无保留文件后）"
+        ]
+      },
+      {
+        "name": "飞书",
+        "paths": [
+          "%USERPROFILE%\\Documents\\Feishu",
+          "%APPDATA%\\Feishu",
+          "%APPDATA%\\Lark",
+          "%LOCALAPPDATA%\\Feishu"
+        ],
+        "steps": [
+          "飞书 → 点击头像 → 退出登录",
+          "设置 → 通用 → 清理缓存/聊天记录",
+          "手动删除本机 Feishu/Lark 数据目录（确认无保留文件后）"
+        ]
+      },
+      {
+        "name": "百度网盘",
+        "paths": [
+          "%APPDATA%\\baidu\\BaiduYunGuanjia",
+          "%LOCALAPPDATA%\\baidu\\BaiduNetdisk",
+          "%USERPROFILE%\\Documents\\BaiduNetdiskDownload",
+          "%USERPROFILE%\\BaiduNetdiskDownload"
+        ],
+        "steps": [
+          "网盘客户端 → 设置 → 退出登录",
+          "如开启了同步/备份，先取消同步任务并删除本地同步文件夹（确认云端已有备份）",
+          "在网页端 → 账号设置 → 设备管理 → 移除本机登录设备",
+          "手动删除本地下下载目录"
+        ]
+      },
+      {
+        "name": "OneDrive",
+        "paths": [
+          "%OneDrive%",
+          "%USERPROFILE%\\OneDrive",
+          "%USERPROFILE%\\OneDrive - *"
+        ],
+        "steps": [
+          "任务栏 OneDrive 云图标 → 设置 → 取消链接此电脑",
+          "网页端 OneDrive → 设置 → 设备，移除本机设备",
+          "确认云端已备份后，手动删除本地 OneDrive 同步文件夹（脚本不代删）"
+        ]
+      }
+    ]
+  },
+  "traces": {
+    "items": [
+      {
+        "name": "最近使用的文件",
+        "paths": ["%APPDATA%\\Microsoft\\Windows\\Recent"],
+        "steps": [
+          "打开“设置 → 个性化 → 开始”，关闭“显示最近打开的项”",
+          "打开 %APPDATA%\\Microsoft\\Windows\\Recent，确认后手动删除其中的快捷方式（.lnk）"
+        ]
+      },
+      {
+        "name": "跳转列表",
+        "paths": [
+          "%APPDATA%\\Microsoft\\Windows\\Recent\\AutomaticDestinations",
+          "%APPDATA%\\Microsoft\\Windows\\Recent\\CustomDestinations"
+        ],
+        "steps": [
+          "右键任务栏 → 任务栏设置 → 关闭“在开始菜单或任务栏的跳转列表中显示最近打开的项”",
+          "确认后手动删除 AutomaticDestinations / CustomDestinations 目录下的文件"
+        ]
+      },
+      {
+        "name": "Windows 凭据管理器",
+        "paths": [
+          "%APPDATA%\\Microsoft\\Credentials",
+          "%LOCALAPPDATA%\\Microsoft\\Credentials"
+        ],
+        "steps": [
+          "打开 控制面板 → 用户账户 → 凭据管理器",
+          "在 Windows 凭据 / Web 凭据 中逐个检查个人账号相关的条目并删除"
+        ]
+      },
+      {
+        "name": "运行历史（Win+R）",
+        "paths": [],
+        "registryKeys": ["HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU"],
+        "steps": [
+          "注册表编辑器定位到 HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU",
+          "删除除 MRUList 外的所有值（记录了你最近运行过的命令）"
+        ]
+      },
+      {
+        "name": "活动历史与通知记录",
+        "paths": [
+          "%LOCALAPPDATA%\\ConnectedDevicesPlatform",
+          "%LOCALAPPDATA%\\Microsoft\\Windows\\Notifications"
+        ],
+        "steps": [
+          "设置 → 隐私和安全性 → 活动历史记录 → 清除活动历史记录，并关闭“在此设备上存储我的活动历史记录”",
+          "设置 → 系统 → 通知 → 清除通知历史"
+        ]
+      },
+      {
+        "name": "临时文件",
+        "paths": ["%TEMP%"],
+        "steps": [
+          "按 Win+R 输入 %TEMP% 打开临时目录，确认后手动删除个人遗留文件",
+          "或使用 disk-cleaner 的磁盘清理功能清理系统临时文件"
+        ]
+      }
+    ]
+  }
+}

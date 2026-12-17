@@ -1,0 +1,72 @@
+# dbctl profiles 配置示例
+#
+# 用法：
+#   1. 复制本文件到 ~/.dbctl/profiles.yaml
+#   2. 修改为你自己的连接信息
+#   3. 密码字段建议用 ${ENV_VAR} 引用环境变量，避免明文
+#
+# 字段说明：
+#   type:     postgres | mysql
+#   tier:     dev | sit | uat | ver | prod   （决定确认强度，见 references/constraints.md）
+#   password: null（走 ~/.pgpass 或 my.cnf）| 明文 | ${ENV_VAR}
+#   sslmode:  PG only - disable / allow / prefer / require / verify-ca / verify-full
+#   charset:  MySQL only - 默认 utf8mb4
+
+version: 1
+default: local-pg
+
+profiles:
+  # ============== 本地开发 PG ==============
+  local-pg:
+    type: postgres
+    tier: dev
+    host: localhost
+    port: 5432
+    user: myuser
+    password: null              # null = 走 ~/.pgpass 或本机 trust 鉴权
+    database: my_app_db
+    sslmode: prefer
+
+  # ============== 远程生产 PG（示例）==============
+  # ⚠️ tier=prod：所有写操作必须双重确认（输入 CONFIRM app-prod）
+  app-prod:
+    type: postgres
+    tier: prod
+    host: prod-db.example.com
+    port: 5432
+    user: app_dbo
+    password: ${APP_PROD_PASSWORD}   # 从环境变量读，避免明文
+    database: app_prod
+    sslmode: prefer
+
+  # ============== 本地 MySQL ==============
+  local-mysql:
+    type: mysql
+    tier: dev
+    host: 127.0.0.1
+    port: 3306
+    user: root
+    password: ${LOCAL_MYSQL_ROOT_PASSWORD}
+    database: null              # null = 不预选库，连上后用 USE
+    charset: utf8mb4
+
+  # ============== 模板：远程 SIT MySQL ==============
+  # sit-mysql:
+  #   type: mysql
+  #   tier: sit
+  #   host: sit-db.example.com
+  #   port: 3306
+  #   user: app_user
+  #   password: ${SIT_MYSQL_PASSWORD}
+  #   database: app_db
+  #   charset: utf8mb4
+
+# ============== 全局安全策略 ==============
+safety:
+  # 哪些 tier 必须确认（dev 自动确认，sit/uat/ver/prod 单次确认）
+  require_confirmation_tiers: [sit, uat, ver, prod]
+  # 哪些 tier 必须双重确认（输入 CONFIRM <profile_name>）
+  double_confirmation_tiers: [prod]
+  # 禁止操作的关键词（即使确认也不允许，留空表示不禁止）
+  # 例：[DROP DATABASE, TRUNCATE]
+  blocked_operations: []

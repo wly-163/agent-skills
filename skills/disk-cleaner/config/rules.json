@@ -1,0 +1,26 @@
+﻿{
+  "junkRules": [
+    { "name": "用户临时目录", "path": "%TEMP%", "maxAgeDays": 7, "risk": "safe" },
+    { "name": "Windows.old 旧系统备份", "path": "C:\\Windows.old", "maxAgeDays": 0, "risk": "confirm" },
+    { "name": "缩略图缓存", "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer", "maxAgeDays": 0, "risk": "confirm" },
+    { "name": "DirectX 着色器缓存", "path": "%LOCALAPPDATA%\\D3DSCache", "maxAgeDays": 0, "risk": "confirm" },
+    { "name": "系统临时目录", "path": "C:\\Windows\\Temp", "maxAgeDays": 0, "risk": "protected", "note": "受硬黑名单保护，建议使用系统磁盘清理工具" },
+    { "name": "错误报告崩溃转储", "path": "%ProgramData%\\Microsoft\\Windows\\WER", "maxAgeDays": 0, "risk": "protected", "note": "受硬黑名单保护，建议使用系统磁盘清理工具" },
+    { "name": "系统更新缓存", "path": "C:\\Windows\\SoftwareDistribution\\Download", "maxAgeDays": 0, "risk": "protected", "note": "受硬黑名单保护，建议使用系统磁盘清理工具" }
+  ],
+  "devCacheRules": {
+    "dirNames": ["node_modules", "dist", "build", ".gradle", "target"],
+    "paths": [
+      "%LOCALAPPDATA%\\npm-cache",
+      "%LOCALAPPDATA%\\pip\\Cache",
+      "%LOCALAPPDATA%\\Yarn\\Cache",
+      "%USERPROFILE%\\.nuget\\packages"
+    ]
+  },
+  "appCacheRules": [
+    { "name": "Chrome 浏览器缓存", "path": "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Default\\Cache" },
+    { "name": "Edge 浏览器缓存", "path": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache" },
+    { "name": "微信接收文件", "path": "%USERPROFILE%\\Documents\\WeChat Files" },
+    { "name": "QQ 接收文件", "path": "%USERPROFILE%\\Documents\\Tencent Files" }
+  ]
+}

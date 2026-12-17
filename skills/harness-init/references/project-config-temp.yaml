@@ -1,0 +1,69 @@
+# project-config.yaml — 项目挂链查询清单（由 /harness-init 生成，可经 /harness-update 更新）
+#
+# 用途：code review 阶段的「挂链查询」依据。改动一个接口 / 字段 / 配置时，
+#       顺着本清单追到关联对象，定位影响面：
+#       1. 关联代码仓库   — 谁在调我 / 我依赖谁（跨仓库接口兼容性）
+#       2. 数据库         — 涉及哪些库 / 表 / 字段
+#       3. Apollo 配置    — 涉及哪些 namespace / key
+#       4. 中间件/外部服务 — 缓存 / MQ / ES / 下游 HTTP 服务等
+#
+# 顶层 4 键对应 4 类挂链对象。数据库与中间件为列表（支持同类型多实例），
+# 每个实例用 type 区分具体类型。
+#
+# 注意：本文件可能包含敏感信息（如 AppId、数据库连接），提交前自行脱敏。
+
+# ============== 1. Apollo 配置中心 ==============
+apollo:
+  app_id: "<待补充>"           # spring.application.name，如 <service-name>
+  default_namespace: <待补充，如 application>
+  default_cluster: default
+  envs: [sit, uat, ver, prod]  # 本项目常用环境
+
+# ============== 2. 数据库（同类型可多实例，列表）==============
+databases:
+  #   - type: mysql            # mysql | postgres
+  #     name: app              # 实例标识（业务名，环境由 tier 表达）
+  #     tier: uat              # dev | sit | uat | ver | prod
+  #     host: "<待补充>"
+  #     port: 3306
+  #     user: "<待补充，建议只填只读账号>"
+  #     password: "<待补充>"
+  #     database: "<待补充>"   # 库名
+  #     charset: utf8mb4       # mysql；postgres 改用 sslmode: prefer
+  #   - type: postgres
+  #     name: report
+  #     tier: uat
+  #     host: "<待补充>"
+  #     port: 5432
+  #     user: "<待补充>"
+  #     password: "<待补充>"
+  #     database: "<待补充>"
+  #     sslmode: prefer
+# ============== 3. 当前代码仓库配置 ==============
+current-repositorie:
+    #     name: "<仓库名；可留空，/harness-prepare 会从 origin URL 推导并回问确认>"
+    #     project_type: ["backend or frontend"] # 前端或者后端，或者 都有，或者 ‘other’
+    #     descript: "<待补充>" # 关联关系描述（调我 / 我调它 / 数据来源等）
+    #     prod_branch: "<待补充>"
+    #     feature_branch_name_prefix: "<待补充>"   # feature分支前缀,如“feature”
+    #     git_url: "https://git.xxx.com/group/repo.git"   # .git 结尾
+
+# ============== 4. 关联代码仓库（仅外部仓库） ==============
+# default_repos_root: 任务目录根路径（相对项目根目录或绝对路径）。/harness-prepare 会在其下为每个需求
+#                     建 {任务名}/ 子目录，把本仓库与关联仓库 clone 进去并切 feature 分支（物理隔离，原仓库不动）。
+relate-repositories:
+  default_repos_root: "/.harness/prepared-codebase"
+  repos:
+    #   - name: "<待补充>"     # 仓库名（也用作 clone 子目录名）
+    #     descript: "<待补充>" # 关联关系描述（调我 / 我调它 / 数据来源等）
+    #     prod_branch: "<待补充>"
+    #     feature_branch_name_prefix: "<待补充>"   # feature分支前缀,如“feature”
+    #     git_url: "https://git.xxx.com/group/repo.git"   # .git 结尾
+
+# ============== 5. 中间件 / 外部服务 ==============
+middlewares:
+  #   - type: redis            # redis | mq | es | http | ...
+  #     name: "<待补充>"       # 实例标识 / 用途
+  #     host: "<待补充>"
+  #     port: 6379
+  #     # 按 type 补充字段，如 redis 可加 password/db；mq 可加 topic/queue；http 可加 path

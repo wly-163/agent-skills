@@ -1,0 +1,615 @@
+{
+  "name": "agent-skills",
+  "description": "Personal collection of generic Agent Skills (Claude Code / DSH / Codex compatible) with provenance and license notes.",
+  "structure": {
+    "skills/": "Locally authored or locally customized generic skills (sanitized for public sharing)",
+    "third-party/": "Third-party skills bundled with their licenses and SOURCE.md"
+  },
+  "count": 67,
+  "skills": [
+    {
+      "id": "superpowers",
+      "path": "third-party/superpowers",
+      "category": "third-party",
+      "license": "MIT",
+      "source": "https://github.com/obra/superpowers",
+      "via": "codeAnqiang-ma/dsh-superpowers",
+      "skills": 14,
+      "note": "14 个通用开发方法论 skills；注意与本地 ~/.claude/skills 中的同名 brainstorming/executing-plans/writing-plans 可能存在旧版差异。"
+    },
+    {
+      "id": "archify",
+      "path": "third-party/archify",
+      "category": "third-party",
+      "license": "MIT",
+      "source": "https://github.com/tt-a1i/archify",
+      "skills": 1,
+      "note": "架构/时序/数据流/ER/类/时间线/瀑布图等交互式 HTML 图表生成器，含 157 文件与内置品牌图标。"
+    },
+    {
+      "id": "agent-browser",
+      "path": "third-party/agent-browser",
+      "category": "third-party",
+      "license": "Apache-2.0",
+      "source": "https://github.com/vercel-labs/agent-browser",
+      "skills": 1,
+      "note": "浏览器自动化 CLI 的 skill 包装（含登录检测、cookie 注入、录制等参考）；本地版本经轻量脱敏。"
+    },
+    {
+      "id": "find-skills",
+      "path": "third-party/find-skills",
+      "category": "third-party",
+      "license": "MIT",
+      "source": "https://github.com/vercel-labs/skills",
+      "skills": 1,
+      "note": "发现与安装开源 Agent Skills 的入口（npx skills find/add/update）。"
+    },
+    {
+      "id": "skill-creator",
+      "path": "third-party/skill-creator",
+      "category": "third-party",
+      "license": "Apache-2.0",
+      "source": "https://github.com/anthropics/claude-plugins-official (Claude Code official marketplace)",
+      "skills": 1,
+      "note": "从零创建、编辑 skill，并用 eval 评估触发准确度的官方 skill。"
+    },
+    {
+      "id": "mastergo-mcp-skill",
+      "path": "third-party/mastergo-mcp-skill",
+      "category": "third-party",
+      "license": "未声明（版权归 MasterGo）",
+      "source": "MasterGo 设计稿 MCP 工具",
+      "skills": 1,
+      "note": "MasterGo 设计稿 DSL 转前端代码规范与 MCP 工具指南，需要 MasterGo MCP 服务端配合。"
+    },
+    {
+      "id": "claude-search",
+      "path": "third-party/claude-search",
+      "category": "third-party",
+      "license": "未声明",
+      "source": "claudeonline.top（社区服务）",
+      "skills": 1,
+      "note": "通过 claudeonline.top 网页与 Claude 对话；需要用户自己的 UserToken，属于外部站点依赖。"
+    },
+    {
+      "id": "workflow-canvas",
+      "path": "third-party/workflow-canvas",
+      "category": "third-party",
+      "license": "MIT",
+      "source": "https://github.com/Wasabi2575/dsh-workflow-canvas",
+      "skills": 1,
+      "note": "DSH 工作流画布的 skill（canvas_inspect/preset/generate/patch/workflow 工具使用指南），需配合 dsh-workflow-canvas 插件。"
+    },
+    {
+      "id": "dsh-bundled/feishu",
+      "path": "third-party/dsh-bundled/feishu",
+      "category": "third-party",
+      "license": "MIT",
+      "source": "deepseek-harness @deepseek-ai/dsh-feishu",
+      "skills": 1,
+      "note": "飞书/Lark 插件内置的指针 skill，必须配合 lark-cli 与 DSH 插件使用；单独拷贝无意义。"
+    },
+    {
+      "id": "ai-dev-rules",
+      "path": "skills/ai-dev-rules",
+      "category": "通用规范",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "AI 协作开发规范、输出规范、代码规范、任务执行规范。"
+    },
+    {
+      "id": "dbctl",
+      "path": "skills/dbctl",
+      "category": "开发工具",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "PostgreSQL/MySQL 操作：profile 化多环境连接、写操作分级确认、schema 快照/diff、轻量 migration。"
+    },
+    {
+      "id": "disk-cleaner",
+      "path": "skills/disk-cleaner",
+      "category": "系统工具",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "磁盘扫描清理（系统垃圾/开发缓存/应用缓存/大文件/重复文件）与离职隐私体检，Windows PowerShell 脚本。"
+    },
+    {
+      "id": "gen-image",
+      "path": "skills/gen-image",
+      "category": "多模态",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "Nano Banana 3 文生图/图片编辑 skill 与脚本；Base URL 等需用户配置（默认地址已脱敏为占位符）。"
+    },
+    {
+      "id": "web-fetch",
+      "path": "skills/web-fetch",
+      "category": "网页工具",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "通过 npx @langgraph-js/web-fetch 抓取网页并转 markdown；已去除内部域名说明。"
+    },
+    {
+      "id": "patent-architect",
+      "path": "skills/patent-architect",
+      "category": "文档/法务",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "检索现有技术（SerpAPI/Exa，可选）并生成中文专利申请书四阶段流程。"
+    },
+    {
+      "id": "generate-project-rules",
+      "path": "skills/generate-project-rules",
+      "category": "文档",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "扫描项目生成架构与代码规范文档（支持 Vue/React/Angular、Node/Java/Python 等）。"
+    },
+    {
+      "id": "handoff",
+      "path": "skills/handoff",
+      "category": "协作",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "会话交接：生成/加载交接文档，供下一个 AI 会话继续工作。"
+    },
+    {
+      "id": "doc-design",
+      "path": "skills/doc-design",
+      "category": "文档",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "从需求/描述出发分析项目代码，生成前后端设计文档（九章模板、接口设计规范）。"
+    },
+    {
+      "id": "digital-superman",
+      "path": "skills/digital-superman",
+      "category": "自动化",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "Claude CLI 任务队列批量执行器（跨平台 queue-runner + Stop hook AI 判定）。"
+    },
+    {
+      "id": "batch-tasks-generator",
+      "path": "skills/batch-tasks-generator",
+      "category": "自动化",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "扫描未完成的 spec 计划，生成 queue-runner 批量任务 JSON。"
+    },
+    {
+      "id": "pm-brainstorming",
+      "path": "skills/pm-brainstorming",
+      "category": "PM 流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "PM 流程第一步：通过访谈把粗糙想法整理成需求方向文档 01-direction.md。"
+    },
+    {
+      "id": "pm-prd",
+      "path": "skills/pm-prd",
+      "category": "PM 流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "PM 流程第三步：合并方向文档与源码探索报告，生成正式 PRD。"
+    },
+    {
+      "id": "pmd-clarify",
+      "path": "skills/pmd-clarify",
+      "category": "PM 流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "需求澄清工作台：碎片化信息累积记录与变化检测。"
+    },
+    {
+      "id": "pmd-prd",
+      "path": "skills/pmd-prd",
+      "category": "PM 流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "需求编写工作台：引导 PM 填写信息并生成结构化 PRD。"
+    },
+    {
+      "id": "pmd-techReview",
+      "path": "skills/pmd-techReview",
+      "category": "PM 评审",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "产品经理视角技术方案评审（五维度评审报告）。"
+    },
+    {
+      "id": "pmd-testReview",
+      "path": "skills/pmd-testReview",
+      "category": "PM 评审",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "产品经理视角测试用例评审（七维度评审报告）。"
+    },
+    {
+      "id": "prd-review",
+      "path": "skills/prd-review",
+      "category": "PM 评审",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "PRD 质量七维自检：逻辑一致性、矛盾、模糊表述、结构完整性、边界、数据流、验收可测性。"
+    },
+    {
+      "id": "session-code-review",
+      "path": "skills/session-code-review",
+      "category": "代码质量",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "对当前会话代码改动做系统化 review（主会话理解需求+Subagent 并行审查+汇总）。"
+    },
+    {
+      "id": "session-goal",
+      "path": "skills/session-goal",
+      "category": "代码质量",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "按当前会话的用户目标逐条检查代码实现，未达标则修复并循环至目标达成。"
+    },
+    {
+      "id": "interview",
+      "path": "skills/interview",
+      "category": "协作",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "基于 AskUserQuestion 的深度需求访谈（每问带推荐答案）。"
+    },
+    {
+      "id": "commit",
+      "path": "skills/commit",
+      "category": "Git",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "根据 git status/diff/历史生成一次规范提交。"
+    },
+    {
+      "id": "diss",
+      "path": "skills/diss",
+      "category": "协作",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "把一次失误提炼成教训并自然写入项目 CLAUDE.md。"
+    },
+    {
+      "id": "plan-human-verify",
+      "path": "skills/plan-human-verify",
+      "category": "验收",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "从 spec-plan.md 生成带 [A]/[H] 子步骤的验收清单。"
+    },
+    {
+      "id": "start-human-verify",
+      "path": "skills/start-human-verify",
+      "category": "验收",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "按验收清单执行：AI 自动跑 [A] 步骤，人类只做 [H] 确认。"
+    },
+    {
+      "id": "sdd-archive",
+      "path": "skills/sdd-archive",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "归档已完成 feature spec 到全局知识库并抽取关键决策。"
+    },
+    {
+      "id": "sdd-brainstorming",
+      "path": "skills/sdd-brainstorming",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "通过协作对话把想法转成 spec 设计方案。"
+    },
+    {
+      "id": "sdd-executing-plans",
+      "path": "skills/sdd-executing-plans",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "自动执行 spec-plan.md 实施计划，含验证与重试。"
+    },
+    {
+      "id": "sdd-global-change",
+      "path": "skills/sdd-global-change",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "修改 spec/global/ 全局知识文档。"
+    },
+    {
+      "id": "sdd-global-init",
+      "path": "skills/sdd-global-init",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "首次扫描代码库初始化 spec/global/ 全局文档与图片插图。"
+    },
+    {
+      "id": "sdd-global-read",
+      "path": "skills/sdd-global-read",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "读取项目全局上下文（架构/技术栈/约束/功能总览）。"
+    },
+    {
+      "id": "sdd-plan-human-verify",
+      "path": "skills/sdd-plan-human-verify",
+      "category": "SDD/验收",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "规划人类验收计划（sdd 命名空间版本）。"
+    },
+    {
+      "id": "sdd-start-human-verify",
+      "path": "skills/sdd-start-human-verify",
+      "category": "SDD/验收",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "执行人类验收计划（sdd 命名空间版本）。"
+    },
+    {
+      "id": "sdd-writing-plans",
+      "path": "skills/sdd-writing-plans",
+      "category": "SDD",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "从 spec-design.md 生成执行计划 spec-plan.md。"
+    },
+    {
+      "id": "test-case-sdd-brainstorming",
+      "path": "skills/test-case-sdd-brainstorming",
+      "category": "测试用例",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "测试用例生成第一步：分析 PRD 和代码生成测试分析文档。"
+    },
+    {
+      "id": "test-case-sdd-executing-plan",
+      "path": "skills/test-case-sdd-executing-plan",
+      "category": "测试用例",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "测试用例生成第三步：按 test-plan.md 逐 Task 生成测试用例文件，支持断点续执行。"
+    },
+    {
+      "id": "test-case-sdd-global-init",
+      "path": "skills/test-case-sdd-global-init",
+      "category": "测试用例",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "初始化 test-specs/ 全局测试上下文（架构、特性、测试策略、模块索引）。"
+    },
+    {
+      "id": "test-case-sdd-regression",
+      "path": "skills/test-case-sdd-regression",
+      "category": "测试用例",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "存量改动回归用例生成：分析改动影响范围并合并去重。"
+    },
+    {
+      "id": "test-case-sdd-writing-plan",
+      "path": "skills/test-case-sdd-writing-plan",
+      "category": "测试用例",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "测试用例生成第二步：把测试分析拆分为按功能维度的执行计划。"
+    },
+    {
+      "id": "tc-verify",
+      "path": "skills/tc-verify",
+      "category": "测试验证",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "基于 .xls 原始测试用例，白盒走查代码实现并输出验证报告（不限定语言）。"
+    },
+    {
+      "id": "tc-verify-deep",
+      "path": "skills/tc-verify-deep",
+      "category": "测试验证",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "tc-verify 的深度版：额外核对关联仓库/数据库/中间件/Apollo 挂链配置。"
+    },
+    {
+      "id": "harness-code",
+      "path": "skills/harness-code",
+      "category": "HARNESS",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "按已评审计划执行编码，完成后引导检查与知识库更新。"
+    },
+    {
+      "id": "harness-init",
+      "path": "skills/harness-init",
+      "category": "HARNESS",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "在项目根初始化 .harness/ 知识库（功能与逻辑、经验教训、项目上下文、项目规范）。"
+    },
+    {
+      "id": "harness-plan",
+      "path": "skills/harness-plan",
+      "category": "HARNESS",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "编码前计划工作流：加载上下文、理解需求、探索、输出计划并确认。"
+    },
+    {
+      "id": "harness-update",
+      "path": "skills/harness-update",
+      "category": "HARNESS",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "更新 .harness/ 知识库的功能/逻辑/经验/上下文/规范文档。"
+    },
+    {
+      "id": "harness-prepare",
+      "path": "skills/harness-prepare",
+      "category": "HARNESS",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "准备开发环境：普通/并行/全栈场景的物理隔离 clone 与 feature 分支。"
+    },
+    {
+      "id": "harness-tc-verify",
+      "path": "skills/harness-tc-verify",
+      "category": "HARNESS/测试验证",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "基于 .xls 测试用例与 .harness 知识库做代码走查验证。"
+    },
+    {
+      "id": "harness-tc-verify-deep",
+      "path": "skills/harness-tc-verify-deep",
+      "category": "HARNESS/测试验证",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "harness-tc-verify 深度版，含挂链对象核对。"
+    },
+    {
+      "id": "fast-nexus-analyze",
+      "path": "skills/fast-nexus-analyze",
+      "category": "代码图谱",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "用 fast-nexus 为当前仓库建立代码知识图谱索引。"
+    },
+    {
+      "id": "fast-nexus-cypher",
+      "path": "skills/fast-nexus-cypher",
+      "category": "代码图谱",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "通过 MCP 对代码知识图谱执行 Cypher 查询。"
+    },
+    {
+      "id": "fast-nexus-nl2cypher",
+      "path": "skills/fast-nexus-nl2cypher",
+      "category": "代码图谱",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "把自然语言代码关系问题转成 Cypher 查询。"
+    },
+    {
+      "id": "fast-nexus-serve",
+      "path": "skills/fast-nexus-serve",
+      "category": "代码图谱",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "启动 GitNexus 本地服务并打开图谱可视化 Web UI。"
+    },
+    {
+      "id": "write-unit-test",
+      "path": "skills/write-unit-test",
+      "category": "测试",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "Java 单元测试编写（JaCoCo/diff-cover 覆盖率管道兼容规则与模板）。"
+    },
+    {
+      "id": "brainstorming",
+      "path": "skills/brainstorming",
+      "category": "流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "通用头脑风暴：写 spec/feature_YYYYMMDD_FNNN_topic/spec-design.md。"
+    },
+    {
+      "id": "executing-plans",
+      "path": "skills/executing-plans",
+      "category": "流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "自动执行 spec-plan.md 到完成，含验证与重试。"
+    },
+    {
+      "id": "writing-plans",
+      "path": "skills/writing-plans",
+      "category": "流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录）",
+      "skills": 1,
+      "note": "从 spec-design.md 生成带验证清单的 spec-plan.md。"
+    },
+    {
+      "id": "frontend-develop-workflow",
+      "path": "skills/frontend-develop-workflow",
+      "category": "前端流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录，已脱敏）",
+      "skills": 1,
+      "note": "前端开发 4 阶段工作流（需求分析→设计→任务拆分→实现），带确认门控与断点恢复。"
+    },
+    {
+      "id": "frontend-spec-workflow",
+      "path": "skills/frontend-spec-workflow",
+      "category": "前端流程",
+      "license": "见仓库 README（自写/本地管理，未声明 SPDX）",
+      "source": "本地 skills（无 upstream 来源记录，已脱敏）",
+      "skills": 1,
+      "note": "前端开发 4 阶段工作流（规格流程版本）。"
+    }
+  ]
+}

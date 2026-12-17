@@ -1,0 +1,18 @@
+[project]
+name = "dbctl-scripts"
+version = "0.1.0"
+description = "dbctl skill scripts: profile management, safety analysis, schema snapshot, lightweight migration"
+requires-python = ">=3.10"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "PyMySQL>=1.1",
+    "PyYAML>=6.0",
+    "sqlparse>=0.5",
+    "rich>=13.7",
+    "python-dotenv>=1.0",
+]
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
